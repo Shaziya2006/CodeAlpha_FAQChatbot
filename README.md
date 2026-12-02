@@ -4,7 +4,7 @@ An AI-powered chatbot built with Python, Streamlit, and the Google Gemini API. N
 
 ## Project Overview
 
-NOVA is developed as part of my CodeAlpha AI Internship. The project explores conversational AI, API integration, and building an interactive chatbot using Python.
+The project explores conversational AI, API integration, and building an interactive chatbot using Python.
 
 ## Tech Stack
 
