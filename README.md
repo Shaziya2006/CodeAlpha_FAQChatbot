@@ -1,100 +1,113 @@
-# NOVA – AI FAQ Chatbot
+# NOVA – AI-Powered FAQ Chatbot
 
-An AI-powered chatbot built with Python, Streamlit, and the Google Gemini API. NOVA provides a simple conversational interface where users can ask questions and receive AI-generated responses.
+NOVA is an intelligent FAQ chatbot.
 
-## Project Overview
+It uses Natural Language Processing (NLP) to identify user questions and retrieve relevant answers from a locally maintained FAQ dataset. When no suitable FAQ match is found, NOVA uses Google Gemini to generate a response.
 
-The project explores conversational AI, API integration, and building an interactive chatbot using Python.
+## Features
 
-## Tech Stack
+- Interactive chatbot interface built with Streamlit.
+- Custom FAQ dataset stored in JSON format.
+- Text preprocessing using NLTK.
+- Tokenization, stopword removal and lemmatization.
+- TF-IDF vectorization for converting text into numerical features.
+- Cosine similarity for matching user questions with stored FAQs.
+- Similarity threshold and word-overlap checks to reject unrelated questions.
+- Google Gemini integration for answering questions outside the FAQ dataset.
+- Conversation history within the chat session.
 
-- **Python** – Core programming language
-- **Streamlit** – Web application interface
-- **Google Gemini API** – AI-powered response generation
-- **Wikipedia API** – External knowledge retrieval module
-- **JSON** – Local FAQ data storage
-- **Git & GitHub** – Version control and project hosting
+## Technology Stack
+
+- Python
+- Streamlit
+- NLTK
+- Scikit-learn
+- Google Gemini API
+- JSON
+- Git and GitHub
+
+## How It Works
+
+NOVA follows a hybrid approach:
+
+1. The user enters a question through the Streamlit interface.
+2. The question is cleaned and preprocessed using NLP techniques.
+3. TF-IDF converts the question into numerical features.
+4. Cosine similarity compares it with questions in the FAQ dataset.
+5. If a sufficiently relevant match is found, NOVA displays the stored FAQ answer.
+6. If no suitable match is found, the question is passed to Google Gemini for a generated response.
 
 ## Project Structure
 
 ```text
-NOVA-FAQ-Chatbot/
+CodeAlpha_FAQChatbot/
 │
-├── app.py              # Streamlit application
-├── chatbot.py          # Gemini chatbot integration
-├── knowledge.py        # Wikipedia knowledge retrieval
-├── faq_data.json       # Local FAQ dataset
-├── test_chatbot.py     # Chatbot testing
-├── list_models.py      # Available Gemini models
-├── requirements.txt    # Project dependencies
-├── .gitignore          # Excluded files
-└── README.md
+├── app.py
+├── chatbot.py
+├── faq_matcher.py
+├── faq_data.json
+├── knowledge.py
+├── test_chatbot.py
+├── test_faq_matcher.py
+├── requirements.txt
+├── README.md
+├── .gitignore
+└── .env
 ```
 
-## Getting Started
+## Installation and Setup
 
-### 1. Clone the repository
+1. Clone the repository:
 
 ```bash
-git clone https://github.com/Shaziya2006/NOVA-FAQ-Chatbot.git
-cd NOVA-FAQ-Chatbot
+git clone https://github.com/Shaziya2006/CodeAlpha_FAQChatbot.git
 ```
 
-### 2. Create a virtual environment
+2. Navigate into the project directory:
+
+```bash
+cd CodeAlpha_FAQChatbot
+```
+
+3. Create and activate a virtual environment:
 
 ```bash
 python -m venv venv
 ```
 
-Activate it on Windows:
+Windows PowerShell:
 
 ```powershell
-venv\Scripts\activate
+.\venv\Scripts\Activate.ps1
 ```
 
-### 3. Install dependencies
+4. Install dependencies:
 
 ```bash
 pip install -r requirements.txt
 ```
 
-### 4. Configure your Gemini API key
+5. Create a `.env` file and add your Gemini API key:
 
-Create a `.env` file in the project root:
-
-```env
-GEMINI_API_KEY=your_gemini_api_key
+```text
+GEMINI_API_KEY=your_api_key_here
 ```
 
-Keep this file private. Never upload it to GitHub.
-
-### 5. Run the application
+6. Run the application:
 
 ```bash
 streamlit run app.py
 ```
 
-## Running the Application
+## Learning Outcomes
 
-Once started, Streamlit provides a local URL where you can interact with NOVA through your browser.
+- Understanding NLP preprocessing techniques.
+- Implementing TF-IDF and cosine similarity.
+- Building an FAQ retrieval system.
+- Integrating a generative AI model with a traditional NLP system.
+- Developing interactive applications using Streamlit.
+- Managing and deploying projects using GitHub and Streamlit Community Cloud.
 
-## Security
+## Developer
 
-- API keys are stored outside the source code.
-- `.env` and virtual environment folders are excluded through `.gitignore`.
-- Streamlit Cloud uses its Secrets settings for deployment credentials.
-
-## Future Improvements
-
-- Integrate the local FAQ dataset into the response pipeline.
-- Improve retrieval and source attribution.
-- Add per-user conversation isolation.
-- Implement stronger API usage controls.
-
-## Author
-
-Developed as part of the **CodeAlpha AI Internship**.
-
-**Project:** NOVA – AI FAQ Chatbot
-
-**Technologies:** Python | Streamlit | Google Gemini API
+Developed as part of the CodeAlpha AI Internship.

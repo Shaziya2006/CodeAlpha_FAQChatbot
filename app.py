@@ -1,6 +1,7 @@
 
 import streamlit as st
 from chatbot import get_ai_response
+from faq_matcher import find_best_match
 from datetime import datetime, timezone, timedelta
 
 # =====================================================
@@ -462,7 +463,7 @@ if prompt:
 
     else:
 
-        # Count one API attempt
+        # Count one user request
         st.session_state.daily_requests += 1
 
         st.session_state.messages.append({
@@ -479,16 +480,28 @@ if prompt:
 
                 try:
 
-                    answer = get_ai_response(prompt)
+                    # First, search the local FAQ dataset
+                    faq_result = find_best_match(prompt)
 
-                    if not answer:
-                        answer = (
-                            "I couldn't generate a response. "
-                            "Please try again."
-                        )
+                    if faq_result:
+
+                        # FAQ match found
+                        answer = faq_result["answer"]
+
+                    else:
+
+                        # No FAQ match: use Gemini
+                        answer = get_ai_response(prompt)
+
+                        if not answer:
+                            answer = (
+                                "I couldn't generate a response. "
+                                "Please try again."
+                            )
 
                     st.markdown(answer)
 
+                    # Save assistant response
                     st.session_state.messages.append({
                         "role": "assistant",
                         "content": answer
