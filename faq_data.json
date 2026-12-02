@@ -1,0 +1,111 @@
+
+[
+  {
+    "category": "Programming",
+    "questions": [
+      "What is Python?",
+      "Explain Python programming",
+      "What is Python used for?"
+    ],
+    "answer": "Python is a high-level, interpreted programming language known for its simple syntax. It is widely used in web development, automation, data science, artificial intelligence and machine learning."
+  },
+  {
+    "category": "Programming",
+    "questions": [
+      "What is Java?",
+      "Explain Java programming",
+      "What is Java used for?"
+    ],
+    "answer": "Java is a high-level, object-oriented programming language. It is commonly used for enterprise applications, backend development and Android development."
+  },
+  {
+    "category": "Web Development",
+    "questions": [
+      "What is HTML?",
+      "Explain HTML",
+      "Why is HTML used?"
+    ],
+    "answer": "HTML stands for HyperText Markup Language. It is used to structure content on web pages using elements such as headings, paragraphs, images and links."
+  },
+  {
+    "category": "Web Development",
+    "questions": [
+      "What is CSS?",
+      "Explain CSS",
+      "Why do we use CSS?"
+    ],
+    "answer": "CSS stands for Cascading Style Sheets. It is used to style web pages by controlling colors, fonts, layouts, spacing and responsive designs."
+  },
+  {
+    "category": "Web Development",
+    "questions": [
+      "What is JavaScript?",
+      "Explain JavaScript",
+      "What is JavaScript used for?"
+    ],
+    "answer": "JavaScript is a programming language that makes web pages interactive. It is used for dynamic interfaces, browser-based applications and server-side development."
+  },
+  {
+    "category": "AI",
+    "questions": [
+      "What is Artificial Intelligence?",
+      "Explain AI",
+      "What is AI?"
+    ],
+    "answer": "Artificial Intelligence is a field of computer science focused on creating systems that perform tasks requiring human-like intelligence, such as understanding language, recognizing patterns and making predictions."
+  },
+  {
+    "category": "AI",
+    "questions": [
+      "What is Machine Learning?",
+      "Explain machine learning",
+      "How does ML work?"
+    ],
+    "answer": "Machine Learning is a branch of Artificial Intelligence that enables computers to learn patterns from data and make predictions or decisions without being explicitly programmed for every situation."
+  },
+  {
+    "category": "Cybersecurity",
+    "questions": [
+      "What is cybersecurity?",
+      "Explain cyber security",
+      "Why is cybersecurity important?"
+    ],
+    "answer": "Cybersecurity is the practice of protecting computers, networks, applications and data from unauthorized access, attacks and digital threats."
+  },
+  {
+    "category": "Database",
+    "questions": [
+      "What is DBMS?",
+      "Explain database management system",
+      "What is a database?"
+    ],
+    "answer": "A Database Management System (DBMS) is software used to create, store, organize, retrieve and manage data efficiently. Examples include MySQL and PostgreSQL."
+  },
+  {
+    "category": "Developer Tools",
+    "questions": [
+      "What is GitHub?",
+      "Explain GitHub",
+      "Why do developers use GitHub?"
+    ],
+    "answer": "GitHub is a platform for hosting and collaborating on software projects using Git. Developers use it to manage code, track changes and collaborate with others."
+  },
+  {
+    "category": "Developer Tools",
+    "questions": [
+      "What is VS Code?",
+      "Explain Visual Studio Code",
+      "Why is VS Code used?"
+    ],
+    "answer": "Visual Studio Code is a lightweight source-code editor developed by Microsoft. It supports multiple programming languages and extensions for development."
+  },
+  {
+    "category": "Programming",
+    "questions": [
+      "What is an API?",
+      "Explain API",
+      "What is an application programming interface?"
+    ],
+    "answer": "API stands for Application Programming Interface. It allows different software applications to communicate and exchange information through defined rules."
+  }
+]
