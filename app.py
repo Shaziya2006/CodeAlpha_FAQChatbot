@@ -1,3 +1,4 @@
+
 import streamlit as st
 from chatbot import get_ai_response
 from faq_matcher import find_best_match
@@ -435,7 +436,7 @@ if not st.session_state.messages:
         """)
 
 # =====================================================
-# DISPLAY CHAT HISTORY
+# DISPLAY CHAT HISTORY WITH SOURCE LABELS
 # =====================================================
 
 for message in st.session_state.messages:
@@ -443,7 +444,31 @@ for message in st.session_state.messages:
     avatar = "👤" if message["role"] == "user" else "🤖"
 
     with st.chat_message(message["role"], avatar=avatar):
+
         st.markdown(message["content"])
+
+        # Show source label for assistant messages
+        if message["role"] == "assistant":
+
+            source = message.get("source")
+            similarity = message.get("similarity")
+
+            if source == "FAQ Dataset":
+
+                if similarity is not None:
+
+                    st.caption(
+                        f"📚 Source: FAQ Dataset | "
+                        f"Match score: {similarity:.2f}"
+                    )
+
+                else:
+
+                    st.caption("📚 Source: FAQ Dataset")
+
+            elif source == "Google Gemini":
+
+                st.caption("✨ Source: Google Gemini")
 
 # =====================================================
 # CHAT INPUT AND DAILY LIMIT
@@ -517,10 +542,12 @@ if prompt:
                     # Display answer
                     st.markdown(answer)
 
-                    # Save assistant response
+                    # Save assistant response WITH SOURCE
                     st.session_state.messages.append({
                         "role": "assistant",
-                        "content": answer
+                        "content": answer,
+                        "source": source,
+                        "similarity": similarity
                     })
 
                 except Exception as error:
@@ -531,7 +558,7 @@ if prompt:
 
                     print("Chatbot error:", error)
 
-        # Update the sidebar counter
+        # Update the sidebar counter and refresh chat history
         st.rerun()
 
 # =====================================================
