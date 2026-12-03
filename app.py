@@ -1,4 +1,3 @@
-
 import streamlit as st
 from chatbot import get_ai_response
 from faq_matcher import find_best_match
@@ -487,11 +486,15 @@ if prompt:
 
                         # FAQ match found
                         answer = faq_result["answer"]
+                        source = "FAQ Dataset"
+                        similarity = faq_result["similarity"]
 
                     else:
 
                         # No FAQ match: use Gemini
                         answer = get_ai_response(prompt)
+                        source = "Google Gemini"
+                        similarity = None
 
                         if not answer:
                             answer = (
@@ -499,6 +502,19 @@ if prompt:
                                 "Please try again."
                             )
 
+                    # Display answer source
+                    if source == "FAQ Dataset":
+
+                        st.caption(
+                            f"📚 Source: {source} | "
+                            f"Match score: {similarity:.2f}"
+                        )
+
+                    else:
+
+                        st.caption(f"✨ Source: {source}")
+
+                    # Display answer
                     st.markdown(answer)
 
                     # Save assistant response
